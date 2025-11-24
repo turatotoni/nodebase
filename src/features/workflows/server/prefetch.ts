@@ -7,3 +7,8 @@ type Input = inferInput<typeof trpc.workflows.getMany>;
 export const prefefetchWorkflows = (params: Input) => {
     return prefetch(trpc.workflows.getMany.queryOptions(params));
 }
+
+// Prefetch a single workflow
+export const prefefetchWorkflow = (id: string) => {
+    return prefetch(trpc.workflows.getOne.queryOptions({ id }));
+}
